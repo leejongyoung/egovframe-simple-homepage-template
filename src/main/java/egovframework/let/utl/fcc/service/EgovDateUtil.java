@@ -6,33 +6,23 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
-import java.util.HashMap;
 import java.util.Locale;
-import java.util.Map;
 import java.util.TimeZone;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.ibm.icu.util.ChineseCalendar;
 
 /**
- *
  * Date 에 대한 Util 클래스
- * @author 공통서비스 개발팀 이중호
- * @since 2009.02.01
- * @version 1.0
- * @see
  *
  * <pre>
- * << 개정이력(Modification Information) >>
- *
- *   수정일      수정자           수정내용
- *  -------    --------    ---------------------------
- *   2009.02.01  이중호          최초 생성
- *   2011.08.31  JJY            경량환경 템플릿 커스터마이징버전 생성
- *
+ * 2009.02.01 이중호 최초 생성
+ * 2011.08.31 JJY    경량환경 템플릿 커스터마이징버전 생성
  * </pre>
+ *
+ * @author 공통서비스 개발팀 이중호
+ * @since 2009.02.01
  */
 public class EgovDateUtil {
 
@@ -365,7 +355,6 @@ public class EgovDateUtil {
 	/**
 	 * 연도를 입력 받아 해당 연도 2월의 말일(일수)를 문자열로 반환한다.
 	 *
-	 * @param year
 	 * @return 해당 연도 2월의 말일(일수)
 	 */
 	public String leapYear(int year) {
@@ -517,97 +506,12 @@ public class EgovDateUtil {
 		long rand = ((r.nextLong() >>> 1) % (endDate.getTimeInMillis() - beginDate.getTimeInMillis() + 1)) + beginDate.getTimeInMillis();
 
 		GregorianCalendar cal = new GregorianCalendar();
-		//SimpleDateFormat calformat = new SimpleDateFormat("yyyy-MM-dd");
 		SimpleDateFormat calformat = new SimpleDateFormat("yyyyMMdd", Locale.ENGLISH);
 		cal.setTimeInMillis(rand);
 		randomDate = calformat.format(cal.getTime());
 
 		// 랜덤문자열를 리턴
 		return randomDate;
-	}
-
-	/**
-	 * 입력받은 양력일자를 변환하여 음력일자로 반환
-	 * @param sDate 양력일자
-	 * @return 음력일자
-	 */
-	public static Map<String, String> toLunar(String sDate) {
-		String dateStr = validChkDate(sDate);
-
-		Map<String, String> hm = new HashMap<String, String>();
-		hm.put("day", "");
-		hm.put("leap", "0");
-
-		if (dateStr.length() != 8) {
-			return hm;
-		}
-
-		Calendar cal;
-		ChineseCalendar lcal;
-
-		cal = Calendar.getInstance();
-		lcal = new ChineseCalendar();
-
-		cal.set(Calendar.YEAR, Integer.parseInt(dateStr.substring(0, 4)));
-		cal.set(Calendar.MONTH, Integer.parseInt(dateStr.substring(4, 6)) - 1);
-		cal.set(Calendar.DAY_OF_MONTH, Integer.parseInt(dateStr.substring(6, 8)));
-
-		lcal.setTimeInMillis(cal.getTimeInMillis());
-
-		String year = String.valueOf(lcal.get(ChineseCalendar.EXTENDED_YEAR) - 2637);
-		String month = String.valueOf(lcal.get(ChineseCalendar.MONTH) + 1);
-		String day = String.valueOf(lcal.get(ChineseCalendar.DAY_OF_MONTH));
-		String leap = String.valueOf(lcal.get(ChineseCalendar.IS_LEAP_MONTH));
-
-		String pad4Str = "0000";
-		String pad2Str = "00";
-
-		String retYear = (pad4Str + year).substring(year.length());
-		String retMonth = (pad2Str + month).substring(month.length());
-		String retDay = (pad2Str + day).substring(day.length());
-
-		String SDay = retYear + retMonth + retDay;
-
-		hm.put("day", SDay);
-		hm.put("leap", leap);
-
-		return hm;
-	}
-
-	/**
-	 * 입력받은 음력일자를 변환하여 양력일자로 반환
-	 * @param sDate 음력일자
-	 * @param iLeapMonth 음력윤달여부(IS_LEAP_MONTH)
-	 * @return 양력일자
-	 */
-	public static String toSolar(String sDate, int iLeapMonth) {
-		String dateStr = validChkDate(sDate);
-
-		Calendar cal;
-		ChineseCalendar lcal;
-
-		cal = Calendar.getInstance();
-		lcal = new ChineseCalendar();
-
-		lcal.set(ChineseCalendar.EXTENDED_YEAR, Integer.parseInt(dateStr.substring(0, 4)) + 2637);
-		lcal.set(ChineseCalendar.MONTH, Integer.parseInt(dateStr.substring(4, 6)) - 1);
-		lcal.set(ChineseCalendar.DAY_OF_MONTH, Integer.parseInt(dateStr.substring(6, 8)));
-		lcal.set(ChineseCalendar.IS_LEAP_MONTH, iLeapMonth);
-
-		cal.setTimeInMillis(lcal.getTimeInMillis());
-
-		String year = String.valueOf(cal.get(Calendar.YEAR));
-		String month = String.valueOf(cal.get(Calendar.MONTH) + 1);
-		String day = String.valueOf(cal.get(Calendar.DAY_OF_MONTH));
-
-		String pad4Str = "0000";
-		String pad2Str = "00";
-
-		String retYear = (pad4Str + year).substring(year.length());
-		String retMonth = (pad2Str + month).substring(month.length());
-		String retDay = (pad2Str + day).substring(day.length());
-
-		return retYear + retMonth + retDay;
 	}
 
 	/**
@@ -772,7 +676,6 @@ public class EgovDateUtil {
 	 * @param hour 시간
 	 * @param minute 분
 	 * @param formatStr 포멧스트링
-	 * @return
 	 */
 	public static String addYMDtoDayTime(String sDate, String sTime, int year, int month, int day, int hour, int minute, String formatStr) {
 		String dateStr = validChkDate(sDate);
@@ -824,8 +727,6 @@ public class EgovDateUtil {
 
 	/**
 	 * 입력된 일자 문자열을 확인하고 8자리로 리턴
-	 * @param sDate
-	 * @return
 	 */
 	public static String validChkDate(String dateStr) {
 		String _dateStr = dateStr;
@@ -841,8 +742,6 @@ public class EgovDateUtil {
 
 	/**
 	 * 입력된 일자 문자열을 확인하고 8자리로 리턴
-	 * @param sDate
-	 * @return
 	 */
 	public static String validChkTime(String timeStr) {
 		String _timeStr = timeStr;
