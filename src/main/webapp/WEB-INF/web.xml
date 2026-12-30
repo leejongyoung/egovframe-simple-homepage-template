@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<web-app id="WebApp_ID" version="5.0" xmlns="https://jakarta.ee/xml/ns/jakartaee"
+<web-app id="WebApp_ID" version="6.1" xmlns="https://jakarta.ee/xml/ns/jakartaee"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd">
+	xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd">
 
 	<display-name>egovframework.sht</display-name>
 
@@ -19,7 +19,7 @@
 	</filter-mapping>
 
 	<!-- multipart 요청의 CSRF 토큰을 읽을 수 있도록 Spring Security 필터보다 먼저 적용.
-		Tomcat 10.1+ 는 server.xml Connector 의 maxPartCount 로 파트 수를 제한(DoS 방지) -->
+		Tomcat 11 은 server.xml Connector 의 maxPartCount 로 파트 수를 제한(DoS 방지) -->
 	<filter>
 		<display-name>springMultipartFilter</display-name>
 		<filter-name>springMultipartFilter</filter-name>

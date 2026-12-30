@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrlPattern;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import org.junit.jupiter.api.AfterEach;
@@ -36,7 +36,7 @@ import egovframework.test.EgovTestAbstractSpringMvc;
 @DisplayName("메뉴별 접근권한")
 class EgovMenuAuthorizationTest extends EgovTestAbstractSpringMvc {
 
-	private static final String LOGIN_PAGE = "**/uat/uia/egovLoginUsr.do";
+	private static final String LOGIN_PAGE = "/uat/uia/egovLoginUsr.do";
 	private static final String NOTICE_BBS_ID = "BBSMSTR_AAAAAAAAAAAA";
 	/** 기초데이터 게시물(nttId=1)의 작성자는 admin(USRCNFRM_00000000000) */
 	private static final String NOTICE_NTT_ID = "1";
@@ -83,7 +83,7 @@ class EgovMenuAuthorizationTest extends EgovTestAbstractSpringMvc {
 	@DisplayName("[사이트관리] 일정관리는 비로그인 시 로그인 화면으로, 일반 사용자는 거부된다")
 	void siteManageSchedule() throws Exception {
 		mockMvc.perform(get("/cop/smt/sim/EgovIndvdlSchdulManageMonthList.do"))
-				.andExpect(redirectedUrlPattern(LOGIN_PAGE));
+				.andExpect(redirectedUrl(LOGIN_PAGE));
 		mockMvc.perform(get("/cop/smt/sim/EgovIndvdlSchdulManageMonthList.do").with(user()))
 				.andExpect(forbidden());
 		mockMvc.perform(post("/cop/smt/sim/EgovIndvdlSchdulManageRegist.do").with(csrf()).with(user()))
@@ -127,13 +127,13 @@ class EgovMenuAuthorizationTest extends EgovTestAbstractSpringMvc {
 	@DisplayName("[알림마당] 비로그인 사용자는 로그인 화면으로 이동한다")
 	void noticeMenuAnonymous() throws Exception {
 		mockMvc.perform(get("/cop/smt/sim/EgovIndvdlSchdulManageWeekList.do"))
-				.andExpect(redirectedUrlPattern(LOGIN_PAGE));
+				.andExpect(redirectedUrl(LOGIN_PAGE));
 		mockMvc.perform(get("/cop/smt/sim/EgovIndvdlSchdulManageDailyList.do"))
-				.andExpect(redirectedUrlPattern(LOGIN_PAGE));
+				.andExpect(redirectedUrl(LOGIN_PAGE));
 		mockMvc.perform(get("/cop/bbs/selectBoardList.do").param("bbsId", NOTICE_BBS_ID).param("menuNo", "43"))
-				.andExpect(redirectedUrlPattern(LOGIN_PAGE));
+				.andExpect(redirectedUrl(LOGIN_PAGE));
 		mockMvc.perform(post("/cop/bbs/selectBoardArticle.do").with(csrf()).param("bbsId", NOTICE_BBS_ID).param("nttId", NOTICE_NTT_ID))
-				.andExpect(redirectedUrlPattern(LOGIN_PAGE));
+				.andExpect(redirectedUrl(LOGIN_PAGE));
 	}
 
 	@Test
@@ -190,9 +190,9 @@ class EgovMenuAuthorizationTest extends EgovTestAbstractSpringMvc {
 	@DisplayName("[묻고답하기] 비로그인 사용자는 로그인 화면으로 이동한다")
 	void qnaAnonymous() throws Exception {
 		mockMvc.perform(get("/EgovPageLink.do").queryParam("menuNo", "32").queryParam("linkIndex", "16"))
-				.andExpect(redirectedUrlPattern(LOGIN_PAGE));
+				.andExpect(redirectedUrl(LOGIN_PAGE));
 		mockMvc.perform(get("/EgovPageLink.do").queryParam("linkIndex", "7"))
-				.andExpect(redirectedUrlPattern(LOGIN_PAGE));
+				.andExpect(redirectedUrl(LOGIN_PAGE));
 	}
 
 	@Test

@@ -30,7 +30,7 @@
 docker build -t egovframe-simple-homepage-template:5.1.0 .
 ```
 
-멀티 스테이지 빌드로 Maven WAR 빌드 → 실행 이미지(Tomcat 10.1 / JDK 17)를 순서대로 생성합니다.  
+멀티 스테이지 빌드로 Maven WAR 빌드 → 실행 이미지(Tomcat 11 / JDK 17)를 순서대로 생성합니다.
 빌드 캐시(`/root/.m2`)를 활용하려면 BuildKit을 활성화(`DOCKER_BUILDKIT=1`)하세요.
 
 ---

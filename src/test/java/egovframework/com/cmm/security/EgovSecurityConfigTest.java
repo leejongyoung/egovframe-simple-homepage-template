@@ -10,7 +10,6 @@ import static org.springframework.security.test.web.servlet.response.SecurityMoc
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrlPattern;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.util.List;
@@ -21,10 +20,8 @@ import org.egovframe.rte.fdl.security.userdetails.EgovUserDetails;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.ConfigAttribute;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
-import org.springframework.security.web.util.matcher.RequestMatcher;
 import org.springframework.test.web.servlet.MvcResult;
 
 import egovframework.com.cmm.LoginVO;
@@ -38,13 +35,13 @@ import jakarta.annotation.Resource;
 class EgovSecurityConfigTest extends EgovTestAbstractSpringMvc {
 
 	private static final String LOGIN = "/uat/uia/actionLogin.do";
-	private static final String LOGIN_PAGE = "**/uat/uia/egovLoginUsr.do";
+	private static final String LOGIN_PAGE = "/uat/uia/egovLoginUsr.do";
 
 	@Autowired
 	private EgovSecurityConfig egovSecurityConfig;
 
 	@Resource(name = "requestMap")
-	private Map<RequestMatcher, List<ConfigAttribute>> requestMap;
+	private Map<String, List<String>> requestMap;
 
 	@Test
 	@DisplayName("보안 설정 파일(egov-security-config.properties)을 읽는다")
@@ -58,7 +55,7 @@ class EgovSecurityConfigTest extends EgovTestAbstractSpringMvc {
 	@DisplayName("URL 권한 규칙을 DB(LETTNROLEINFO, LETTNAUTHORROLERELATE)에서 정렬순서대로 읽는다")
 	void loadUrlRulesFromDb() {
 		assertEquals(8, requestMap.size());
-		List<String> authorities = requestMap.values().stream().map(list -> list.get(0).getAttribute()).toList();
+		List<String> authorities = requestMap.values().stream().flatMap(List::stream).toList();
 		assertEquals(List.of("ROLE_ADMIN", "ROLE_USER", "ROLE_USER", "ROLE_USER", "ROLE_ADMIN", "ROLE_ADMIN", "ROLE_USER", "ROLE_ADMIN"), authorities);
 	}
 
@@ -107,14 +104,21 @@ class EgovSecurityConfigTest extends EgovTestAbstractSpringMvc {
 	void anonymousAdminPage() throws Exception {
 		mockMvc.perform(get("/cop/bbs/SelectBBSMasterInfs.do"))
 				.andExpect(status().is3xxRedirection())
-				.andExpect(redirectedUrlPattern(LOGIN_PAGE));
+				.andExpect(redirectedUrl(LOGIN_PAGE));
+	}
+
+	@Test
+	@DisplayName("외장 WAR 경로에서도 공개 페이지의 DB 규칙을 우선하고 로그인 경로에 컨텍스트를 유지한다")
+	void contextPathLoginRedirect() throws Exception {
+		mockMvc.perform(get("/sht/EgovPageLink.do").contextPath("/sht").queryParam("linkIndex", "16"))
+				.andExpect(redirectedUrl("/sht" + LOGIN_PAGE));
 	}
 
 	@Test
 	@DisplayName("permitAllList 에 없고 DB 규칙도 없는 URL 은 로그인이 필요하다")
 	void unlistedUrlRequiresLogin() throws Exception {
 		mockMvc.perform(get("/sec/unknown.do"))
-				.andExpect(redirectedUrlPattern(LOGIN_PAGE));
+				.andExpect(redirectedUrl(LOGIN_PAGE));
 	}
 
 	@Test

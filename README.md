@@ -2,7 +2,7 @@
 
 [![eGovFrame](https://img.shields.io/badge/eGovFrame-5.1.0-134F8C?labelColor=white&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNzMuMjgyIDE3My4yODIiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xNzMuMjgyIDg2LjY1YzAgNDcuODQ0LTM4Ljc5NCA4Ni42MzItODYuNjQ2IDg2LjYzMkMzOC43OTkgMTczLjI4MiAwIDEzNC40OTQgMCA4Ni42NSAwIDM4Ljc4OCAzOC43OTkgMCA4Ni42MzYgMGM0Ny44NTIgMCA4Ni42NDYgMzguNzg4IDg2LjY0NiA4Ni42NSIvPjxwYXRoIGZpbGw9IiMwMDM3NjQiIGQ9Ik0xMjcuMzg5IDgwLjU5OGMtMTMuNzkxLTkuMzY1LTMxLjQzOS01LjU0Mi00MC43MTcgOC41MzMtNy43MiAxMS43NjctMTkuNDA1IDEzLjIzNS0yMy45MDYgMTMuMjM1LTE0Ljc1MSAwLTI0LjgyNC0xMC4zNjctMjcuODE4LTIxLjA5NWgtLjAxYy0uMDM5LS4xMDgtLjA1OS0uMi0uMDktLjMwNy0uMDI1LS4xMi0uMDU2LS4yMzMtLjA4OS0uMzY2LTEuMTc3LTQuNDY3LTEuNDY3LTYuNjA5LTEuNDY3LTExLjM2OCAwLTI1LjY1IDI2LjMyMS01NC4yMTMgNjQuMjE1LTU0LjIxMyAzOC44MjkgMCA2MS4wNSAyOS41NDUgNjYuNzggNDUuOTc5LS4xMDctLjI5NS0uMjA5LS41ODEtLjI5MS0uODc3LTExLjAxNS0zMi4xMjUtNDEuNDc0LTU1LjIxNi03Ny4zNTctNTUuMjE2LTQ1LjEzIDAtODEuNzI5IDM2LjU5LTgxLjcyOSA4MS43MzkgMCA0MC4zNTEgMjkuMTA4IDc0Ljg5MSA2OS40NzkgNzQuODkxIDMyLjE5NyAwIDUzLjg0Mi0xOC4wNTIgNjMuNzU3LTQyLjkzIDUuNDUtMTMuNjE0IDEuNTk1LTI5LjYwNS0xMC43NTctMzguMDA1Ii8%2BPHBhdGggZmlsbD0iI2U0MDMyZSIgZD0iTTE2NC43ODggNjIuNTg5Yy00Ljc3Ny0xNi4wMjYtMjcuMTUzLTQ3LjU3MS02Ny4yODItNDcuNTcxLTM3Ljg5NCAwLTY0LjIxNCAyOC41NjMtNjQuMjE0IDU0LjIxMiAwIDQuNzU5LjI5IDYuOTAxIDEuNDY2IDExLjM2OC0uNDg5LTEuOTUxLS43NC0zLjkwOC0uNzQtNS44MjMgMC0yNi43MjEgMjYuNzQxLTQ1LjIyNyA1NC4yNDgtNDUuMjI3IDM3LjIxOCAwIDY3LjM4OCAzMC4xNzQgNjcuMzg4IDY3LjM5IDAgMjkuMTczLTE2Ljc4NSA1NC40MzctNDEuMTc5IDY2LjU2NXYuMDIzYzMxLjQ1NS0xMS4zOTEgNTMuOTA4LTQxLjUxMiA1My45MDgtNzYuODg0IDAtOC4zNzgtMS4xMjctMTUuNzU5LTMuNTk1LTI0LjA1MyIvPjwvc3ZnPg%3D%3D)](https://www.egovframe.go.kr)
 [![Java](https://img.shields.io/badge/Java-17-007396?logo=openjdk&logoColor=white)](https://openjdk.org/)
-[![Spring Framework](https://img.shields.io/badge/Spring%20Framework-6.2.19--egov.2-6DB33F?logo=spring&logoColor=white)](https://spring.io/projects/spring-framework)
+[![Spring Framework](https://img.shields.io/badge/Spring%20Framework-7.1.1-6DB33F?logo=spring&logoColor=white)](https://spring.io/projects/spring-framework)
 [![jQuery](https://img.shields.io/badge/jQuery-3.7.1-0769AD?logo=jquery&logoColor=white)](https://jquery.com/)
 [![maven](https://img.shields.io/badge/Maven-C71A36?logo=apache-maven&logoColor=white)](https://maven.apache.org/)
 ![workflow](https://github.com/eGovFramework/egovframe-simple-homepage-template/actions/workflows/maven.yml/badge.svg)
@@ -81,25 +81,27 @@
 
 | 항목 | 버전 |
 | :--- | :--- |
-| JDK | 17 |
-| Jakarta EE | 9 API 로 컴파일 (Servlet 5.0, JSP 3.0), Jakarta EE 10 WAS 에서 실행 |
-| 표준프레임워크 실행환경 | 5.1.0 (`egovframe-web-config-parent`) |
-| Spring Framework | 6.2.19-egov.2 |
-| Spring Security | 6.5.11-egov.2 |
-| MyBatis / MyBatis-Spring | 3.5.19 / 3.0.6 |
+| JDK | 17 이상 (`--release 17`, CI: 17·21·25) |
+| Jakarta EE | 11 (Servlet 6.1, JSP 4.0) |
+| 표준프레임워크 실행환경 | 5.1.0 |
+| Spring Boot BOM | 4.2.1 (기본) / 4.1.4 (비교) |
+| Spring Framework | 7.1.1 / 7.0.12 |
+| Spring Security | 7.2.1 / 7.1.4 |
+| MyBatis / MyBatis-Spring | 3.5.19 / 4.1.0 |
 | Maven | 3.9 이상 |
-| WAS | Tomcat 10.1 (Servlet 6.0, Docker 이미지 `tomcat:10.1-jdk17-temurin`) |
+| WAS | Tomcat 11 (Docker 이미지 `tomcat:11.0-jdk17-temurin`) |
 
 ### 주요 라이브러리 (`pom.xml`)
 
-버전은 부모 POM(`egovframe-web-config-parent` 5.1.0)이 관리하며, 아래 항목만 직접 지정합니다.
+Spring Boot BOM을 우선 적용하고, 실행환경 의존성은 `egovframe-web-config-parent` 5.1.0에서 가져옵니다.
+Boot 내장 서버가 아닌 외장 WAS용 WAR입니다. 이 조합은 호환성 검증용이며 표준프레임워크의 공식 지원을 의미하지 않습니다.
 
 | 구분 | 라이브러리 | 비고 |
 | :--- | :--- | :--- |
 | 실행환경 | `egovframe-rte-ptl-mvc`, `psl-dataaccess`, `fdl-idgnr`, `fdl-property`, `fdl-crypto`, `ptl-reactive` | `ptl-reactive` 는 `@EgovNullCheck` 검증용으로 `spring-webflux`(Reactor) 제외 |
 | 보안 | `egovframe-rte-fdl-security`, Spring Security `web`, `config`, `taglibs` | 인증·인가는 실행환경 보안(`egov-security-config.properties` + DB URL 권한) |
-| 커넥션 풀 | HikariCP 6.3.3 | |
-| JDBC | HSQLDB 2.7.4, MySQL Connector/J 26.7.0, PostgreSQL 42.7.14 | MySQL 은 X DevAPI 용 `protobuf-java` 제외 |
+| 커넥션 풀 | HikariCP | Boot BOM 관리 |
+| JDBC | HSQLDB 2.7.4, MySQL Connector/J, PostgreSQL | MySQL 은 X DevAPI 용 `protobuf-java` 제외 |
 | SQL 로깅 | log4jdbc | `Globals.DriverClassName = net.sf.log4jdbc.DriverSpy` |
 | 버전 고정 | commons-codec 1.23.0 | 직접 의존성이 아닌 `dependencyManagement` 로 전이 버전만 고정 (`fdl-crypto` 경유) |
 | 테스트 | JUnit Jupiter, Spring Test, Spring Security Test | |
@@ -156,17 +158,18 @@ Globals.Url = jdbc:log4jdbc:mysql://127.0.0.1:3306/{DB명}
 | 항목 | 값 |
 | :--- | :--- |
 | groupId / artifactId | `egovframework` / `egovframe-template-simple` |
-| version | 5.1.0 (프로젝트 버전, 부모 POM `egovframe-web-config-parent` 과 동일) |
+| version | 5.1.0 |
 | 패키징 | WAR (`egovframe-template-simple-5.1.0.war`) |
 | 기본 계정 | `admin` / `1` |
 
 ### 2. Maven 빌드
 
 ```bash
-mvn clean package
+mvn -B -ntp -Dspring-boot.version=4.2.1 verify
+mvn -B -ntp -Dspring-boot.version=4.1.4 verify
 ```
 
-`target/egovframe-template-simple-5.1.0.war` 가 생성되며, Tomcat 10.1 등 Jakarta EE 9 이상을 지원하는 WAS에 배포합니다.
+두 명령 중 사용할 버전 하나를 선택합니다. 생성된 `target/egovframe-template-simple-5.1.0.war` 를 Tomcat 11 등 Servlet 6.1과 JSP 4.0을 지원하는 WAS에 배포합니다.
 컨텍스트 경로에 제약은 없습니다(Docker 이미지는 `/egovframe-simple-homepage-template` 로 배포).
 
 > 세션 쿠키에 `Secure` 속성이 설정되어 있어 **HTTPS 또는 `localhost`** 접속에서만 로그인이 유지됩니다.
@@ -174,7 +177,7 @@ mvn clean package
 
 ### 3. Eclipse(표준프레임워크 개발환경)에서 실행
 
-1. **Servers** 탭에서 마우스 우클릭 후 **New > Server** 로 Tomcat 10.1 서버를 추가한다.
+1. **Servers** 탭에서 마우스 우클릭 후 **New > Server** 로 Tomcat 11 서버를 추가합니다.
 2. [템플릿 구성 및 환경설정](https://www.egovframe.go.kr/wiki/doku.php?id=egovframework:let4:configration) 문서를 참고하여 템플릿 환경설정을 수행한다.
 3. 프로젝트를 마우스 우클릭하고 **Run As > Run on Server** 를 선택한다.
 
@@ -193,7 +196,7 @@ http://localhost:8080/egovframe-simple-homepage-template/ 으로 접속합니다
 | 항목 | 내용 |
 | :--- | :--- |
 | 이름 (이미지·컨테이너·k8s 리소스) | `egovframe-simple-homepage-template` |
-| 이미지 | 빌드 `maven:3.9-eclipse-temurin-17` → 실행 `tomcat:10.1-jdk17-temurin` (테스트·Javadoc·PMD 생략) |
+| 이미지 | 빌드 `maven:3.9-eclipse-temurin-17` → 실행 `tomcat:11.0-jdk17-temurin` |
 | 컨텍스트 경로 | `/egovframe-simple-homepage-template` (WAR 파일명) |
 | 이미지 태그 | `APP_VERSION` 환경변수 (기본값 `5.1.0`) |
 | 실행 사용자 | root 가 아닌 계정 (UID/GID 1000) |
@@ -221,8 +224,8 @@ Service 는 NodePort `30080` 이며, 비밀값은 `egovframe-simple-homepage-tem
 
 ### 표준프레임워크 실행환경 보안(fdl-security) 구성
 
-인증·인가는 표준프레임워크 실행환경 `egovframe-rte-fdl-security`(Spring Security 6.5 기반)에 맡깁니다.
-`context-security.xml` 이 `EgovSecurityConfiguration` 을 Root 컨텍스트에 등록하고, `web.xml` 의 `springSecurityFilterChain` 필터로 적용됩니다.
+실행환경의 설정 파일과 JDBC 사용자 매핑을 사용하고, Spring Security 7이 로그인과 요청 인가를 처리합니다.
+`context-security.xml` 이 `HomepageSecurityConfiguration` 을 Root 컨텍스트에 등록하고, `web.xml` 의 `springSecurityFilterChain` 필터로 적용됩니다.
 설정은 **`egovframework/egovProps/conf/egov-security-config.properties`**, URL 권한은 **DB 테이블**로 관리합니다(관리 화면은 제공하지 않음).
 
 | 항목 | 내용 (`egov-security-config.properties`) |
@@ -342,7 +345,7 @@ JAVA_OPTS="-DGlobals.Password=**** -DGlobals.File.algorithmKey=****"
 mvn test
 ```
 
-`src/test` 에는 아래 테스트가 있습니다(90건).
+`src/test` 에는 아래 테스트가 있습니다.
 
 | 구분 | 테스트 |
 | :--- | :--- |

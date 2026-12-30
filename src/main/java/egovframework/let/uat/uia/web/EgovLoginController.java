@@ -21,7 +21,7 @@ import jakarta.annotation.Resource;
  *
  * @author 공통서비스 개발팀 박지욱
  * @since 2009.03.06
- * @see org.egovframe.rte.fdl.security.config.EgovSecurityConfiguration
+ * @see egovframework.com.cmm.security.HomepageSecurityConfiguration
  */
 @Controller
 public class EgovLoginController {
