@@ -19,6 +19,9 @@ jobs:
 
     steps:
     - uses: actions/checkout@v5
+      with:
+        ref: d9840d14efd89d29a53ad27315711177a2bf968a
+        persist-credentials: false
     - name: Set up JDK ${{ matrix.java }}
       uses: actions/setup-java@v5
       with:
@@ -27,3 +30,18 @@ jobs:
         cache: maven
     - name: Build and test with Maven
       run: mvn -B -ntp verify -DfailIfNoTests=true
+    - name: Serve the same WAR on Tomcat 10.1 with Temurin 17, 21 and 25
+      run: |
+        for jdk in 17 21 25; do
+          docker run -d --name sample -p 127.0.0.1:8080:8080 \
+            -v "$(realpath target/*.war):/usr/local/tomcat/webapps/ROOT.war:ro" \
+            "tomcat:10.1-jdk$jdk-temurin"
+          curl --retry 10 --retry-all-errors --retry-delay 3 -fsS --max-time 45 \
+            http://127.0.0.1:8080/cmm/main/mainPage.do -o page.html
+          grep -Fq '표준프레임워크 심플 홈페이지 템플릿' page.html
+          grep -Fq '공지사항' page.html
+          echo "Build ${{ matrix.java }} -> runtime $jdk: homepage rendered"
+          docker rm -f sample
+        done
+    - if: failure()
+      run: docker logs sample
